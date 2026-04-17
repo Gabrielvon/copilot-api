@@ -19,6 +19,7 @@ describe("adminHtml hardening", () => {
     expect(adminHtml).toContain("document.addEventListener('click'")
     expect(adminHtml).toContain("closest('[data-action]')")
     expect(adminHtml).toContain('data-action="switch"')
+    expect(adminHtml).toContain('data-action="reconnect"')
     expect(adminHtml).toContain('data-action="delete-account"')
     expect(adminHtml).toContain('data-action="delete-mapping"')
     expect(adminHtml).not.toContain('onclick="switchAccount')
@@ -39,5 +40,33 @@ describe("adminHtml hardening", () => {
     expect(adminHtml).toContain(
       "Target model (add account to load suggestions)",
     )
+  })
+})
+
+describe("adminHtml reconnect UI affordances", () => {
+  test("contains reconnect info section in the auth modal", () => {
+    expect(adminHtml).toContain('id="reconnectInfo"')
+    expect(adminHtml).toContain('id="reconnectLogin"')
+  })
+
+  test("contains modal title element for mode switching", () => {
+    expect(adminHtml).toContain('id="authModalTitle"')
+  })
+
+  test("contains success text element for mode-specific messaging", () => {
+    expect(adminHtml).toContain('id="authSuccessText"')
+  })
+
+  test("uses needs_reconnect auth state value in status bar logic", () => {
+    expect(adminHtml).toContain("'needs_reconnect'")
+  })
+
+  test("uses no_account auth state value distinct from needs_reconnect", () => {
+    expect(adminHtml).toContain("'no_account'")
+  })
+
+  test("renders distinct status bar messages for no_account and needs_reconnect states", () => {
+    expect(adminHtml).toContain("No account configured")
+    expect(adminHtml).toContain("needs reconnection")
   })
 })
